@@ -1,0 +1,141 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: #000;
+}
+
+.screen.active {
+  display: block;
+}
+
+.full-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: fill;
+  user-select: none;
+}
+
+.loading-ui {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 3.2%;
+  color: #fff;
+  text-shadow: 0 2px 5px #000;
+}
+
+.loading-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(12px, 2.2vw, 20px);
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.progress {
+  height: clamp(7px, 1.2vw, 13px);
+  border: 1px solid #eee;
+  background: #171717;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ffb000, #ffec56);
+}
+
+.hotspot {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vault-hotspot {
+  left: 12.3%;
+  bottom: 1%;
+  width: 7.2%;
+  height: 9%;
+}
+
+.close-hotspot {
+  right: 4.2%;
+  top: 0;
+  width: 4.5%;
+  height: 8%;
+}
+
+.clothing-grid {
+  position: absolute;
+  left: 21%;
+  top: 13.5%;
+  width: 25.5%;
+  height: 83%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2.2%;
+}
+
+.clothing-grid button {
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.clothing-grid button.selected {
+  border: 3px solid #ffe34a;
+  background-color: #ffe34a22;
+  box-shadow: 0 0 12px #ffe34a;
+}
+
+.selection-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #080812d9;
+  color: white;
+  font-size: clamp(11px, 1.8vw, 16px);
+  border: 1px solid #eacb45;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .clothing-grid {
+    left: 21%;
+    width: 25.5%;
+  }
+}
